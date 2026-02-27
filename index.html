@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Luxury Interior Design & Architecture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================
+           CORE & VARIABLES
+           ========================================== */
+        :root {
+            --bg-color: #F7F6F2;
+            --text-main: #1C1B1A;
+            --text-muted: #5A5855;
+            --accent: #8E8676;
+            --border: #D6D4CD;
+            --white: #FFFFFF;
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+            --transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; object-fit: cover; }
+
+        /* ==========================================
+           NAVIGATION & BUTTONS
+           ========================================== */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: var(--transition);
+        }
+        header.scrolled {
+            background-color: rgba(247, 246, 242, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-family: var(--font-serif); font-size: 1.8rem; letter-spacing: 2px; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 3rem; }
+        .nav-links a { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+        .nav-links a:hover, .nav-links a.active { color: var(--text-main); }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 1px solid var(--text-main);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn:hover { background: var(--text-main); color: var(--white); }
+        .btn-solid { background: var(--text-main); color: var(--white); }
+        .btn-solid:hover { background: transparent; color: var(--text-main); }
+
+        /* ==========================================
+           GLOBAL LAYOUT
+           ========================================== */
+        section { padding: 8rem 5%; }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-title { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+        .section-subtitle { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); display: block; margin-bottom: 1rem; }
+
+        /* ==========================================
+           HOME / HERO
+           ========================================== */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 5rem;
+            position: relative;
+        }
+        .hero-img {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover; z-index: -1; opacity: 0.4;
+        }
+        .hero-content h1 { font-size: clamp(3rem, 8vw, 6rem); margin-bottom: 1.5rem; }
+        .hero-content p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 3rem auto; color: var(--text-muted); }
+
+        /* ==========================================
+           STUDIO / ABOUT
+           ========================================== */
+        .statement { text-align: center; padding: 6rem 5% 8rem 5%; }
+        .statement h2 { font-size: clamp(2rem, 4vw, 3.5rem); max-width: 900px; margin: 0 auto; color: var(--text-main); }
+        
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; margin-bottom: 8rem; }
+        .story-content p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; }
+        .story-content h2 { font-size: 3rem; margin-bottom: 2rem; }
+        
+        .process-section { max-width: 800px; margin: 0 auto; }
+        .timeline-item { position: relative; padding-left: 3rem; margin-bottom: 4rem; border-left: 1px solid var(--border); }
+        .timeline-item::before { content: ''; position: absolute; left: -6px; top: 10px; width: 11px; height: 11px; border-radius: 50%; background-color: var(--accent); }
+        .timeline-item h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .timeline-item p { color: var(--text-muted); }
+
+        /* ==========================================
+           SERVICES
+           ========================================== */
+        #services { background-color: var(--white); padding: 0; }
+        .service-row { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; border-top: 1px solid var(--border); }
+        .service-row:nth-child(even) .service-content { order: 2; border-left: 1px solid var(--border); border-right: none; }
+        .service-row:nth-child(even) .service-image { order: 1; }
+        
+        .service-content { padding: 8rem 10%; display: flex; flex-direction: column; justify-content: center; border-right: 1px solid var(--border); }
+        .service-num { font-size: 1rem; color: var(--accent); margin-bottom: 2rem; letter-spacing: 2px; }
+        .service-content h2 { font-size: 3rem; margin-bottom: 2rem; }
+        .service-content p { color: var(--text-muted); margin-bottom: 3rem; line-height: 1.8; font-size: 1.1rem; }
+        .service-list { list-style: none; margin-bottom: 3rem; }
+        .service-list li { padding: 0.8rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .service-image { overflow: hidden; }
+        .service-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ==========================================
+           PROJECTS / PORTFOLIO
+           ========================================== */
+        .filters { display: flex; justify-content: center; gap: 2rem; margin-bottom: 4rem; flex-wrap: wrap; }
+        .filter-btn { background: none; border: none; font-family: var(--font-sans); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); cursor: pointer; padding-bottom: 5px; border-bottom: 1px solid transparent; transition: var(--transition); }
+        .filter-btn.active, .filter-btn:hover { color: var(--text-main); border-bottom-color: var(--text-main); }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(450px, 1fr)); gap: 3rem; }
+        .project-card { cursor: pointer; transition: opacity 0.4s ease; display: block; }
+        .img-wrapper { overflow: hidden; height: 500px; margin-bottom: 1.5rem; }
+        .img-wrapper img { height: 100%; width: 100%; transition: transform 1s ease; }
+        .project-card:hover .img-wrapper img { transform: scale(1.05); }
+        .project-card h3 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .project-card p { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Modal */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--white); z-index: 200; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; overflow-y: auto; }
+        .modal.open { opacity: 1; pointer-events: all; }
+        .close-btn { position: fixed; top: 2rem; right: 5%; background: none; border: none; font-size: 2rem; cursor: pointer; font-family: var(--font-sans); z-index: 201; color: var(--text-main); }
+        .modal-content { padding: 8rem 10%; max-width: 1200px; margin: 0 auto; width: 100%; }
+        .modal-img { height: 60vh; width: 100%; object-fit: cover; margin-bottom: 3rem; }
+        .modal-title { font-size: 3rem; margin-bottom: 1rem; }
+        .modal-desc { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; line-height: 1.8; }
+
+        /* ==========================================
+           CONTACT
+           ========================================== */
+        #contact { padding: 0; }
+        .contact-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+        .contact-form-section { padding: 8rem 10%; background-color: var(--white); display: flex; flex-direction: column; justify-content: center; }
+        .contact-form-section h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .contact-form-section p { color: var(--text-muted); margin-bottom: 3rem; }
+        
+        .form-group { margin-bottom: 2rem; }
+        label { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; color: var(--text-muted); }
+        input, textarea { width: 100%; padding: 1rem 0; background: transparent; border: none; border-bottom: 1px solid var(--border); font-family: var(--font-sans); font-size: 1rem; color: var(--text-main); outline: none; transition: var(--transition); }
+        input:focus, textarea:focus { border-bottom-color: var(--text-main); }
+        textarea { resize: vertical; min-height: 100px; }
+        .btn-submit { margin-top: 1rem; }
+
+        .contact-info-section { padding: 8rem 10%; display: flex; flex-direction: column; justify-content: space-between; background-color: var(--bg-color); }
+        .info-block { margin-bottom: 3rem; }
+        .info-block h2 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .info-block p, .info-block a { color: var(--text-muted); line-height: 1.8; }
+        .info-block a:hover { color: var(--text-main); }
+        .map-placeholder { width: 100%; height: 300px; background-color: #EAE8E1; display: flex; align-items: center; justify-content: center; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; margin-top: auto; }
+
+        /* Footer */
+        footer { padding: 4rem 5%; text-align: center; border-top: 1px solid var(--border); font-size: 0.9rem; color: var(--text-muted); background-color: var(--white); }
+
+        /* ==========================================
+           ANIMATIONS & RESPONSIVE
+           ========================================== */
+        .reveal { opacity: 0; transform: translateY(40px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .story-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .service-row { grid-template-columns: 1fr; min-height: auto; }
+            .service-row:nth-child(even) .service-content { order: 1; border: none; }
+            .service-row:nth-child(even) .service-image { order: 2; }
+            .service-content { padding: 5rem 5%; border-right: none; }
+            .service-image, .img-wrapper { height: 400px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .contact-layout { grid-template-columns: 1fr; }
+            .contact-form-section, .contact-info-section { padding: 5rem 5%; }
+            .modal-content { padding: 6rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <a href="#home" class="logo">Aura</a>
+        <nav class="nav-links">
+            <a href="#studio" class="nav-item">Studio</a>
+            <a href="#services" class="nav-item">Services</a>
+            <a href="#projects" class="nav-item">Projects</a>
+            <a href="#contact" class="nav-item">Contact</a>
+        </nav>
+        <a href="#contact" class="btn">Inquire</a>
+    </header>
+
+    <section id="home">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80" alt="Luxury Interior" class="hero-img">
+        <div class="hero-content reveal">
+            <h1>Architecture &<br>Interior Design</h1>
+            <p>We craft timeless, meaningful spaces that elevate the everyday. Serving discerning clients worldwide with holistic design solutions.</p>
+            <a href="#projects" class="btn btn-solid">View Portfolio</a>
+        </div>
+    </section>
+
+    <section id="studio">
+        <div class="statement reveal">
+            <h2>"Aura creates immersive environments where architectural precision meets curated interior elegance. We believe space shapes the human experience."</h2>
+        </div>
+
+        <div class="story-grid">
+            <div class="story-image reveal">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80" alt="Studio Space">
+            </div>
+            <div class="story-content reveal">
+                <span class="section-subtitle">Our Philosophy</span>
+                <h2>Design with Purpose</h2>
+                <p>Founded in 2012, Aura is a multi-disciplinary design studio specializing in high-end residential, boutique commercial, and hospitality projects. We approach every space as a blank canvas, integrating natural light, raw materials, and refined textures.</p>
+                <p>We strip away the unnecessary to reveal the essential, ensuring that every design choice serves both a structural and aesthetic purpose.</p>
+            </div>
+        </div>
+
+        <div class="process-section">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Methodology</span>
+                <h2 class="section-title">Our Process</h2>
+            </div>
+            
+            <div class="timeline-item reveal">
+                <h3>01. Discovery & Concept</h3>
+                <p>We begin by understanding your vision, lifestyle, and the structural parameters of the space. This phase culminates in mood boards, spatial layouts, and a cohesive design narrative.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <h3>02. Architectural Development</h3>
+                <p>Concepts are translated into precise technical drawings, material specifications, and 3D renderings, ensuring absolute clarity before execution begins.</p>
+            </div>
+            <div class="timeline-item reveal">
+                <h3>03. Curation & Procurement</h3>
+                <p>Sourcing bespoke furniture, custom millwork, and rare materials from our global network of artisans to give the space its unique identity.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-header reveal" style="padding-top: 8rem;">
+            <span class="section-subtitle">Expertise</span>
+            <h2 class="section-title">Our Disciplines</h2>
+        </div>
+
+        <div class="service-row">
+            <div class="service-content reveal">
+                <span class="service-num">01</span>
+                <h2>Interior Architecture</h2>
+                <p>We manipulate volume, light, and materiality to create foundational interior structures. This service bridges the gap between pure architecture and interior decoration.</p>
+                <ul class="service-list">
+                    <li>Spatial Planning & Layouts</li>
+                    <li>Lighting Integration</li>
+                    <li>Custom Millwork Design</li>
+                    <li>Material Specifications</li>
+                </ul>
+                <a href="#contact" class="btn">Consult With Us</a>
+            </div>
+            <div class="service-image">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80" alt="Architecture">
+            </div>
+        </div>
+
+        <div class="service-row">
+            <div class="service-content reveal">
+                <span class="service-num">02</span>
+                <h2>Interior Decoration</h2>
+                <p>Curation of the tactile and visual elements that bring a space to life. We source globally to create layered, highly personalized environments.</p>
+                <ul class="service-list">
+                    <li>Furniture Sourcing & Customization</li>
+                    <li>Textile & Fabric Selection</li>
+                    <li>Art Advisory</li>
+                    <li>Styling & Accessories</li>
+                </ul>
+                <a href="#contact" class="btn">Consult With Us</a>
+            </div>
+            <div class="service-image">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&q=80" alt="Decoration">
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header reveal">
+            <span class="section-subtitle">Portfolio</span>
+            <h2 class="section-title">Selected Works</h2>
+        </div>
+
+        <div class="filters reveal">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="residential">Residential</button>
+            <button class="filter-btn" data-filter="commercial">Commercial</button>
+            <button class="filter-btn" data-filter="hospitality">Hospitality</button>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card reveal" data-category="residential" onclick="openModal('The Alpine Residence', 'Residential', 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80')">
+                <div class="img-wrapper"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80" loading="lazy" alt="Alpine"></div>
+                <h3>The Alpine Residence</h3>
+                <p>Residential / 2025</p>
+            </div>
+            <div class="project-card reveal" data-category="commercial" onclick="openModal('Symphony Workspace', 'Commercial', 'https://images.unsplash.com/photo-1545082218-c0b749d63c5a?auto=format&fit=crop&q=80')">
+                <div class="img-wrapper"><img src="https://images.unsplash.com/photo-1545082218-c0b749d63c5a?auto=format&fit=crop&q=80" loading="lazy" alt="Symphony"></div>
+                <h3>Symphony Workspace</h3>
+                <p>Commercial / 2024</p>
+            </div>
+            <div class="project-card reveal" data-category="residential" onclick="openModal('Coastal Villa', 'Residential', 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80')">
+                <div class="img-wrapper"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80" loading="lazy" alt="Coastal"></div>
+                <h3>Coastal Villa</h3>
+                <p>Residential / 2024</p>
+            </div>
+            <div class="project-card reveal" data-category="hospitality" onclick="openModal('Noir Hotel Lobby', 'Hospitality', 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80')">
+                <div class="img-wrapper"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&q=80" loading="lazy" alt="Hotel"></div>
+                <h3>Noir Hotel Lobby</h3>
+                <p>Hospitality / 2023</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="projectModal">
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+        <div class="modal-content">
+            <img src="" alt="Project Full" class="modal-img" id="modalImg">
+            <h2 class="modal-title" id="modalTitle">Project Title</h2>
+            <p style="text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 2rem;" id="modalCat">Category</p>
+            <p class="modal-desc">This project emphasizes a seamless transition between interior and exterior spaces. Material selections were driven by a desire for longevity and tactile richness, utilizing natural stone, brushed oak, and patinated brass to create an environment that ages gracefully.</p>
+        </div>
+    </div>
+
+    <section id="contact">
+        <div class="contact-layout">
+            <div class="contact-form-section">
+                <div class="reveal">
+                    <h1>Inquire</h1>
+                    <p>To discuss a potential project, please fill out the form below or contact our studio directly.</p>
+                    
+                    <form onsubmit="event.preventDefault(); alert('Form submission simulated. Thank you.');">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" required placeholder="Jane Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" required placeholder="jane@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Message Details</label>
+                            <textarea required placeholder="Tell us about your space and vision..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-solid btn-submit">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="contact-info-section">
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <div class="info-block">
+                        <h2>Studio Location</h2>
+                        <p>128 Architectural Row, Suite 4B<br>New York, NY 10012</p>
+                    </div>
+                    
+                    <div class="info-block">
+                        <h2>Direct Contact</h2>
+                        <p><a href="mailto:hello@aurastudio.com">hello@aurastudio.com</a></p>
+                        <p><a href="tel:+18001234567">+1 (800) 123 4567</a></p>
+                    </div>
+                    
+                    <div class="info-block">
+                        <h2>Follow</h2>
+                        <p>
+                            <a href="#" style="margin-right: 15px;">Instagram</a>
+                            <a href="#" style="margin-right: 15px;">Pinterest</a>
+                            <a href="#">LinkedIn</a>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="map-placeholder reveal" style="transition-delay: 0.4s;">
+                    Interactive Map Placeholder
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Aura Studio. Architecture & Interior Design. All rights reserved.
+    </footer>
+
+    <script>
+        // Sticky Header & Active Nav Links
+        const header = document.getElementById('header');
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            // Header styling
+            if (window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+
+            // Active nav highlight
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: "0px 0px -50px 0px" });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Portfolio Filtering Logic
+        const filters = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.project-card');
+
+        filters.forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelector('.filter-btn.active').classList.remove('active');
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+
+                cards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => card.style.opacity = '1', 50);
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => card.style.display = 'none', 400);
+                    }
+                });
+            });
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('projectModal');
+        function openModal(title, category, imgSrc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalCat').innerText = category;
+            document.getElementById('modalImg').src = imgSrc;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModal() {
+            modal.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
